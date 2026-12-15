@@ -14,7 +14,7 @@
             background-color: #f0fdf4;
         }
         #toast {
-            transition: opacity 0.3s ease-in-out;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
         }
         .error-scroll::-webkit-scrollbar {
             width: 6px;
@@ -42,7 +42,7 @@
     <header class="max-w-7xl mx-auto mb-8 text-center">
         <div class="flex flex-col items-center justify-center gap-2 mb-4">
             <div class="inline-flex items-center gap-2 bg-yellow-100 text-yellow-800 px-5 py-1.5 rounded-full text-sm font-bold border border-yellow-400 shadow-sm">
-                 सत साहेब जी
+                 🙏 सत साहेब जी 🙏
             </div>
             <h2 class="text-green-800 font-bold text-sm md:text-lg tracking-wide">
             🌺 बंदीछोड़ सतगुरु रामपाल जी महाराज की जय हो 🌺
@@ -96,42 +96,46 @@
                         <!-- Copy -->
                         <button id="copyBtn" class="flex-1 md:flex-none bg-blue-100 text-blue-700 hover:bg-blue-200 font-semibold py-1.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1 text-sm shadow-sm" title="कॉपी करें">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                            <span class="hidden sm:inline">कॉपी</span>
+                            <span>कॉपी</span>
                         </button>
                         <!-- WhatsApp -->
                         <button id="whatsappBtn" class="flex-1 md:flex-none bg-green-500 text-white hover:bg-green-600 font-semibold py-1.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1 text-sm shadow-sm" title="WhatsApp पर भेजें">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                            <span class="hidden sm:inline">WhatsApp</span>
+                            <span>WhatsApp</span>
                         </button>
                         <!-- Download Image -->
                         <button id="downloadImgBtn" class="flex-1 md:flex-none bg-purple-100 text-purple-700 hover:bg-purple-200 font-semibold py-1.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1 text-sm shadow-sm" title="फोटो डाउनलोड करें">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                            <span class="hidden sm:inline">फोटो (Image)</span>
+                            <span>फोटो</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Live Dashboard Cards (Hidden Default) -->
-                <div id="liveDashboard" class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-3 mb-4 hidden">
+                <div id="liveDashboard" class="grid grid-cols-2 md:grid-cols-6 gap-2 mb-4 hidden">
                     <div class="dash-card bg-emerald-50 border border-emerald-200 rounded-lg p-2 text-center">
-                        <p class="text-[10px] md:text-xs text-emerald-600 font-bold uppercase">उपस्थित</p>
-                        <p id="cardPresent" class="text-xl md:text-2xl font-bold text-emerald-700">0</p>
-                    </div>
-                    <div class="dash-card bg-red-50 border border-red-200 rounded-lg p-2 text-center">
-                        <p class="text-[10px] md:text-xs text-red-600 font-bold uppercase">अनुपस्थित</p>
-                        <p id="cardAbsent" class="text-xl md:text-2xl font-bold text-red-700">0</p>
+                        <p class="text-[10px] text-emerald-600 font-bold uppercase">उपस्थित / कुल</p>
+                        <p id="cardPresence" class="text-lg md:text-xl font-bold text-emerald-700">0/0</p>
                     </div>
                     <div class="dash-card bg-blue-50 border border-blue-200 rounded-lg p-2 text-center">
-                        <p class="text-[10px] md:text-xs text-blue-600 font-bold uppercase">लाइक</p>
-                        <p id="cardLikes" class="text-xl md:text-2xl font-bold text-blue-700">0</p>
+                        <p class="text-[10px] text-blue-600 font-bold uppercase">News लाइक</p>
+                        <p id="cardNewsLikes" class="text-lg md:text-xl font-bold text-blue-700">0</p>
                     </div>
-                    <div class="dash-card bg-yellow-50 border border-yellow-200 rounded-lg p-2 text-center">
-                        <p class="text-[10px] md:text-xs text-yellow-600 font-bold uppercase">कमेंट</p>
-                        <p id="cardComments" class="text-xl md:text-2xl font-bold text-yellow-700">0</p>
+                    <div class="dash-card bg-sky-50 border border-sky-200 rounded-lg p-2 text-center">
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">News कमेंट</p>
+                        <p id="cardNewsComments" class="text-lg md:text-xl font-bold text-sky-700">0</p>
                     </div>
-                    <div class="dash-card bg-purple-50 border border-purple-200 rounded-lg p-2 text-center col-span-2 md:col-span-1">
-                        <p class="text-[10px] md:text-xs text-purple-600 font-bold uppercase">सब्सक्राइब</p>
-                        <p id="cardSubs" class="text-xl md:text-2xl font-bold text-purple-700">0</p>
+                    <div class="dash-card bg-amber-50 border border-amber-200 rounded-lg p-2 text-center">
+                        <p class="text-[10px] text-amber-600 font-bold uppercase">स्पेशल लाइक</p>
+                        <p id="cardSpecLikes" class="text-lg md:text-xl font-bold text-amber-700">0</p>
+                    </div>
+                    <div class="dash-card bg-orange-50 border border-orange-200 rounded-lg p-2 text-center">
+                        <p class="text-[10px] text-orange-600 font-bold uppercase">स्पेशल कमेंट</p>
+                        <p id="cardSpecComments" class="text-lg md:text-xl font-bold text-orange-700">0</p>
+                    </div>
+                    <div class="dash-card bg-purple-50 border border-purple-200 rounded-lg p-2 text-center">
+                        <p class="text-[10px] text-purple-600 font-bold uppercase">फेस वीडियो</p>
+                        <p id="cardFaceVideo" class="text-lg md:text-xl font-bold text-purple-700">0</p>
                     </div>
                 </div>
 
@@ -150,11 +154,11 @@
                     </div>
                     <div class="w-1/2 md:w-1/3">
                         <label class="block text-xs text-gray-500 mb-1">दिनांक (बदल सकते हैं)</label>
-                        <input type="text" id="dateInput" autocomplete="off" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:ring-1 focus:ring-green-400 outline-none" placeholder="DD/MM/YYYY">
+                        <input type="text" id="dateInput" autocomplete="off" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm focus:ring-1 focus:ring-green-400 outline-none" placeholder="DD-MM-YYYY">
                     </div>
                 </div>
 
-                <textarea id="outputData" class="w-full border border-gray-300 rounded-lg p-4 text-base font-medium font-mono bg-blue-50 focus:outline-none resize-none h-60 text-gray-800" readonly placeholder="यहाँ आपकी तैयार रिपोर्ट दिखाई देगी..."></textarea>
+                <textarea id="outputData" class="w-full border border-gray-300 rounded-lg p-4 text-base font-medium font-mono bg-blue-50 focus:outline-none resize-none h-72 text-gray-800 transition-colors duration-300" readonly placeholder="यहाँ आपकी तैयार रिपोर्ट दिखाई देगी..."></textarea>
             </div>
 
             <!-- Error Box (गलत फॉर्मेट) -->
@@ -177,39 +181,39 @@
     </main>
 
     <!-- Hidden Container for Image Capture (फोटो डाउनलोड के लिए सुंदर डिज़ाइन) -->
-    <div id="exportWrapper" style="position: absolute; top: -10000px; left: -10000px; width: 600px; background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 20px; font-family: 'Noto Sans Devanagari', sans-serif;">
+    <div id="exportWrapper" style="position: absolute; top: -10000px; left: -10000px; width: 620px; background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 20px; font-family: 'Noto Sans Devanagari', sans-serif; border: 4px solid #86efac;">
         
         <!-- परमात्मा का नाम और जयकारा (फोटो के लिए) -->
         <div style="text-align: center; margin-bottom: 15px;">
-            <p style="color: #854d0e; font-weight: bold; font-size: 16px; margin: 0; background: #fef9c3; display: inline-block; padding: 4px 15px; border-radius: 20px; border: 1px solid #fde047;">🙏 सत साहेब जी</p>
+            <p style="color: #854d0e; font-weight: bold; font-size: 16px; margin: 0; background: #fef9c3; display: inline-block; padding: 5px 18px; border-radius: 20px; border: 1px solid #fde047;">🙏 सत साहेब जी 🙏</p>
             <h3 style="color: #166534; font-weight: bold; font-size: 18px; margin: 10px 0 0 0;">कबीर परमेश्वर की जय हो 🌺 संत रामपाल जी महाराज की जय</h3>
         </div>
 
-        <h2 style="text-align: center; color: #15803d; font-size: 26px; font-weight: bold; margin-bottom: 25px; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">📱 सोशल मीडिया सेवा रिपोर्ट 📱</h2>
+        <h2 style="text-align: center; color: #15803d; font-size: 26px; font-weight: bold; margin-bottom: 20px; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">📱 सोशल मीडिया सेवा रिपोर्ट 📱</h2>
         
         <!-- Dashboard Clone Space -->
-        <div id="exportDashboardArea" style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;"></div>
+        <div id="exportDashboardArea" style="display: flex; gap: 8px; margin-bottom: 20px; justify-content: space-between;"></div>
         
         <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border: 1px solid #bbf7d0;">
-            <pre id="exportText" style="white-space: pre-wrap; font-size: 18px; color: #1f2937; font-family: inherit; margin: 0; line-height: 1.6; font-weight: 600;"></pre>
+            <pre id="exportText" style="white-space: pre-wrap; font-size: 18px; color: #1f2937; font-family: inherit; margin: 0; line-height: 1.7; font-weight: 600;"></pre>
         </div>
         <p style="text-align: center; color: #166534; margin-top: 20px; font-size: 18px; font-weight: bold; opacity: 0.9;">🙏 सत साहेब जी 🙏</p>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-xl hidden opacity-0 z-50 flex items-center gap-2">
-        <svg class="w-5 h-5" id="toastIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-xl hidden opacity-0 z-50 flex items-center gap-2 font-medium text-sm md:text-base max-w-[90vw]">
+        <svg class="w-5 h-5 flex-shrink-0" id="toastIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
         <span id="toastMessage">मैसेज</span>
     </div>
 
     <script>
-        // --- स्मार्ट डेट लॉजिक (रोज़ अपने-आप बदलेगी) ---
+        // --- स्मार्ट डेट लॉजिक (रोज़ अपने-आप बदलेगी: DD-MM-YYYY फॉर्मेट में) ---
         function getSystemDate() {
             const today = new Date();
             const day = String(today.getDate()).padStart(2, '0');
             const month = String(today.getMonth() + 1).padStart(2, '0');
             const year = today.getFullYear();
-            return `${day}/${month}/${year}`;
+            return `${day}-${month}-${year}`;
         }
 
         let userManuallyChangedDate = false;
@@ -223,12 +227,59 @@
             userManuallyChangedDate = true;
         });
 
-        // जैसे ही यूज़र पेस्ट करने के लिए बॉक्स पर क्लिक करेगा, तारीख अपने-आप आज की हो जाएगी 
-        // (ताकि अगर ब्राउज़र कल से खुला हो, तो भी आज की डेट आ जाए)
+        // जैसे ही यूज़र पेस्ट करने के लिए बॉक्स पर क्लिक करेगा, तारीख अपने-आप आज की हो जाएगी
         document.getElementById('inputData').addEventListener('focus', () => {
             if (!userManuallyChangedDate) {
                 document.getElementById('dateInput').value = getSystemDate();
             }
+        });
+
+        // टोस्ट नोटिफिकेशन दिखाने का फंक्शन
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.innerText = message;
+            
+            // रंग और आइकन सेट करना
+            toast.className = "fixed bottom-5 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-lg shadow-xl z-50 flex items-center gap-2 font-medium text-sm md:text-base max-w-[90vw] transition-all duration-300";
+            
+            if (type === 'error') {
+                toast.classList.add('bg-red-600', 'text-white');
+                toastIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+            } else if (type === 'warning') {
+                toast.classList.add('bg-amber-600', 'text-white');
+                toastIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>`;
+            } else {
+                toast.classList.add('bg-green-700', 'text-white');
+                toastIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>`;
+            }
+
+            toast.classList.remove('hidden');
+            // स्मूद फेड-इन के लिए थोड़ा डिले
+            setTimeout(() => {
+                toast.classList.remove('opacity-0');
+            }, 10);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3500);
+        }
+
+        // साफ करें (Clear) बटन
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            document.getElementById('inputData').value = '';
+            document.getElementById('outputData').value = '';
+            document.getElementById('liveDashboard').classList.add('hidden');
+            document.getElementById('alertsArea').classList.add('hidden');
+            document.getElementById('alertsArea').innerHTML = '';
+            document.getElementById('errorSection').classList.add('hidden');
+            document.getElementById('errorList').innerHTML = '';
+            showToast('सभी बॉक्स साफ कर दिए गए हैं!', 'success');
         });
 
         // रिपोर्ट जनरेट करने का बटन
@@ -252,28 +303,36 @@
             document.getElementById('alertsArea').innerHTML = '';
             
             setTimeout(() => {
-                let presentCount = 0;
-                let absentCount = 0;
-                let totalLikes = 0;
-                let totalComments = 0;
-                let totalSubs = 0;
+                let totalPresent = 0;
+                let totalMembers = 0;
+                let newsLikes = 0;
+                let newsComments = 0;
+                let specialLikes = 0;
+                let specialComments = 0;
+                let totalFaceVideos = 0;
 
                 let invalidBlocks = [];
                 let foundGroups = [];
                 let duplicateGroups = [];
 
                 // रिपोर्ट को अलग-अलग टुकड़ों में तोड़ना
-                const blocks = text.split(/🙏🙏सतगुरु देव जी की जय🙏🙏|सतगुरु देव जी की जय/);
+                const blocks = text.split(/\*?🙏*\s*सतगुरु देव जी की जय\s*🙏*\*?/);
 
                 // हर टीम की रिपोर्ट को चेक करना
                 for (let block of blocks) {
-                    if (block.trim().length < 15) continue; // खाली ब्लॉक इग्नोर करें
+                    if (block.trim().length < 20) continue; // खाली या बहुत छोटा ब्लॉक इग्नोर करें
 
-                    // फालतू निशान और बोल्ड/इटैलिक हटाना ताकि नंबर आसानी से मिलें
-                    let cleanBlock = block.toLowerCase().replace(/[*_]/g, '');
+                    // व्हाट्सएप फॉरवर्ड हेडर (जैसे [13/12, 4:29 pm] Name:) हटाना
+                    let cleanedLines = block.split('\n').map(line => {
+                        return line.replace(/^\[?\d{1,2}\/\d{1,2}(?:\/\d{2,4})?,?\s*\d{1,2}:\d{2}\s*(?:am|pm|AM|PM)?\]?\s*[^:]+:\s*/i, '');
+                    });
+                    let processedBlock = cleanedLines.join('\n');
+
+                    // फालतू निशान और बोल्ड/इटैलिक हटाना ताकि टेक्स्ट आसानी से पढ़ा जा सके
+                    let cleanBlock = processedBlock.toLowerCase().replace(/[*_]/g, '');
 
                     // 1. ग्रुप नंबर खोजना
-                    let groupMatch = cleanBlock.match(/ग्रुप\s*नंबर\s*[-=:]?\s*(\d+)/);
+                    let groupMatch = cleanBlock.match(/ग्रुप\s*(?:नंबर|नं\.?|no\.?)\s*[-=:]?\s*(\d+)/);
                     let groupNum = groupMatch ? parseInt(groupMatch[1], 10) : null;
                     let groupNumText = groupMatch ? groupMatch[1] : "अज्ञात";
 
@@ -286,61 +345,120 @@
                         }
                     }
 
-                    // 2. फॉर्मेट चेक करना
-                    let hasPresent = cleanBlock.includes('उपस्थित');
-                    let hasAbsent = cleanBlock.includes('अनुपस्थित');
+                    // 2. सेक्शन और जरूरी शब्दों की जांच करना
+                    let hasPresence = cleanBlock.includes('उपस्थिति') || cleanBlock.includes('उपस्थित');
                     let hasLike = cleanBlock.includes('लाइक') || cleanBlock.includes('like') || cleanBlock.includes('लाईक');
-                    let hasComment = cleanBlock.includes('कमेंट') || cleanBlock.includes('comment');
-                    let hasSub = cleanBlock.includes('सब्सक्राइब') || cleanBlock.includes('सबस्क्राइब') || cleanBlock.includes('subscribe');
+                    let hasComment = cleanBlock.includes('कमेंट') || cleanBlock.includes('कॉमेंट') || cleanBlock.includes('comment');
+                    let hasFaceVideo = cleanBlock.includes('फेस') || cleanBlock.includes('face');
 
-                    // अगर सब कुछ सही है
-                    if (hasPresent && hasAbsent && hasLike && hasComment && hasSub && groupMatch) {
-                        const lines = block.split('\n');
-                        for (let line of lines) {
-                            // लाइन से फालतू निशान, स्पेस और फोन नंबर/नाम हटाना
-                            const cleanLine = line.toLowerCase().replace(/[*_]/g, '').replace(/@?⁨?\+91[\s\d-]+⁩?/g, '').trim();
+                    if (hasPresence && hasLike && hasComment && groupMatch) {
+                        let currentSection = 'news'; // डिफ़ॉल्ट पहला सेक्शन (NEWS BARMER विडियो सेवा)
+                        let blockPresent = 0;
+                        let blockTotal = 0;
+                        let blockNewsLike = 0;
+                        let blockNewsComment = 0;
+                        let blockSpecLike = 0;
+                        let blockSpecComment = 0;
+                        let blockFaceVideo = 0;
+                        let presenceParsed = false;
 
-                            // नंबर खोजना (उदा: 05/06 या 05 या 00)
-                            const matchObj = cleanLine.match(/\d[/\s\d]*\d|\d+/);
-                            
-                            if (matchObj) {
-                                // अगर X/Y फॉर्मेट है
-                                const fractionMatch = matchObj[0].match(/(\d+)\s*\/\s*(\d+)/);
-                                
-                                if (cleanLine.includes('उपस्थित') && !cleanLine.includes('अनुपस्थित') && !cleanLine.includes('उपस्थिति')) {
-                                    if (fractionMatch) {
-                                        let num1 = parseInt(fractionMatch[1], 10);
-                                        let num2 = parseInt(fractionMatch[2], 10);
-                                        presentCount += Math.min(num1, num2); 
+                        for (let rawLine of cleanedLines) {
+                            // लाइन से स्टार, अंडरस्कोर और फोन नंबर हटाना
+                            const cleanLine = rawLine.toLowerCase().replace(/[*_]/g, '').replace(/@?⁨?\+91[\s\d-]+⁩?/g, '').trim();
+                            if (!cleanLine) continue;
+
+                            // सेक्शन की पहचान बदलना
+                            if (cleanLine.includes('news') || cleanLine.includes('न्यूज़') || cleanLine.includes('न्यूज')) {
+                                currentSection = 'news';
+                                continue;
+                            }
+                            if (cleanLine.includes('स्पेशल') || cleanLine.includes('special')) {
+                                currentSection = 'special';
+                                continue;
+                            }
+
+                            // 1. उपस्थिति (Presence) पार्स करना (जैसे 05/07 या 06/04)
+                            if (cleanLine.includes('उपस्थिति') || cleanLine.includes('उपस्थित')) {
+                                const fracMatch = cleanLine.match(/(\d[\d\s]*)\s*\/\s*(\d[\d\s]*)/);
+                                if (fracMatch) {
+                                    let n1 = parseInt(fracMatch[1].replace(/\s+/g, ''), 10);
+                                    let n2 = parseInt(fracMatch[2].replace(/\s+/g, ''), 10);
+                                    // अगर किसी ने गलती से बड़ा नंबर पहले लिख दिया (जैसे 06/04), तो छोटा उपस्थित और बड़ा कुल होगा
+                                    if (n1 > n2) {
+                                        blockPresent = n2;
+                                        blockTotal = n1;
                                     } else {
-                                        presentCount += parseInt(matchObj[0], 10);
+                                        blockPresent = n1;
+                                        blockTotal = n2;
+                                    }
+                                    presenceParsed = true;
+                                } else {
+                                    const numMatch = cleanLine.match(/(\d[\d\s]*)/);
+                                    if (numMatch) {
+                                        let n = parseInt(numMatch[1].replace(/\s+/g, ''), 10);
+                                        blockPresent = n;
+                                        blockTotal = n;
+                                        presenceParsed = true;
                                     }
                                 }
-                                else if (cleanLine.includes('अनुपस्थित')) {
-                                    absentCount += parseInt(matchObj[0], 10);
-                                }
-                                else if (cleanLine.includes('लाइक') || cleanLine.includes('like') || cleanLine.includes('लाईक')) {
-                                    totalLikes += parseInt(matchObj[0].replace(/[^\d]/g, ''), 10);
-                                } 
-                                else if (cleanLine.includes('कमेंट') || cleanLine.includes('comment')) {
-                                    totalComments += parseInt(matchObj[0].replace(/[^\d]/g, ''), 10);
-                                } 
-                                else if (cleanLine.includes('सबस्क्राइब') || cleanLine.includes('सब्सक्राइब') || cleanLine.includes('subscribe')) {
-                                    totalSubs += parseInt(matchObj[0].replace(/[^\d]/g, ''), 10);
+                            }
+                            // 2. फेस वीडियो (Face Video) पार्स करना
+                            else if (cleanLine.includes('फेस') || cleanLine.includes('face')) {
+                                const numMatch = cleanLine.match(/(\d[\d\s]*)/);
+                                if (numMatch) {
+                                    blockFaceVideo = parseInt(numMatch[1].replace(/\s+/g, ''), 10);
                                 }
                             }
+                            // 3. लाइक (Like) पार्स करना (सेक्शन के हिसाब से)
+                            else if (cleanLine.includes('लाइक') || cleanLine.includes('लाईक') || cleanLine.includes('like')) {
+                                const numMatch = cleanLine.match(/(\d[\d\s]*)/);
+                                if (numMatch) {
+                                    let val = parseInt(numMatch[1].replace(/\s+/g, ''), 10);
+                                    if (currentSection === 'special') {
+                                        blockSpecLike += val;
+                                    } else {
+                                        blockNewsLike += val;
+                                    }
+                                }
+                            }
+                            // 4. कमेंट / कॉमेंट (Comment) पार्स करना (सेक्शन के हिसाब से)
+                            else if (cleanLine.includes('कमेंट') || cleanLine.includes('कॉमेंट') || cleanLine.includes('comment')) {
+                                const numMatch = cleanLine.match(/(\d[\d\s]*)/);
+                                if (numMatch) {
+                                    let val = parseInt(numMatch[1].replace(/\s+/g, ''), 10);
+                                    if (currentSection === 'special') {
+                                        blockSpecComment += val;
+                                    } else {
+                                        blockNewsComment += val;
+                                    }
+                                }
+                            }
+                        }
+
+                        if (presenceParsed) {
+                            totalPresent += blockPresent;
+                            totalMembers += blockTotal;
+                            newsLikes += blockNewsLike;
+                            newsComments += blockNewsComment;
+                            specialLikes += blockSpecLike;
+                            specialComments += blockSpecComment;
+                            totalFaceVideos += blockFaceVideo;
+                        } else {
+                            invalidBlocks.push({
+                                groupNum: groupNumText,
+                                missing: ["उपस्थिति संख्या (जैसे 05/07)"],
+                                rawText: ("🙏🙏सतगुरु देव जी की जय🙏🙏\n" + processedBlock.trim()).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                            });
                         }
                     } else {
                         // गलत फॉर्मेट वाली रिपोर्ट
                         let missing = [];
                         if (!groupMatch) missing.push("ग्रुप नंबर");
-                        if (!hasPresent) missing.push("उपस्थित भगत");
-                        if (!hasAbsent) missing.push("अनुपस्थित");
+                        if (!hasPresence) missing.push("उपस्थिति");
                         if (!hasLike) missing.push("लाइक");
-                        if (!hasComment) missing.push("कमेंट");
-                        if (!hasSub) missing.push("सब्सक्राइब");
+                        if (!hasComment) missing.push("कमेंट/कॉमेंट");
 
-                        let rawBlockText = "🙏🙏सतगुरु देव जी की जय🙏🙏\n" + block.trim();
+                        let rawBlockText = "🙏🙏सतगुरु देव जी की जय🙏🙏\n" + processedBlock.trim();
                         rawBlockText = rawBlockText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
                         invalidBlocks.push({
@@ -350,38 +468,41 @@
                         });
                     }
                 }
-
-                // कुल भगत = उपस्थित + अनुपस्थित
-                let totalCount = presentCount + absentCount;
                 
-                const userTehsil = document.getElementById('tehsilInput').value || "बाड़मेर";
-                let dateStr = document.getElementById('dateInput').value;
+                const userTehsil = document.getElementById('tehsilInput').value.trim() || "बाड़मेर";
+                let dateStr = document.getElementById('dateInput').value.trim() || getSystemDate();
                 
                 const formatNum = (num) => num === 0 ? '00' : num;
 
-                // नया फाइनल आउटपुट
+                // यूज़र द्वारा दिए गए सटीक फाइनल आउटपुट फॉर्मेट के अनुसार रिपोर्ट (सही WhatsApp बोल्ड स्टार के साथ)
                 const output = `*🙏🙏सतगुरु देव जी की जय🙏🙏*
 
-*तहसील - ${userTehsil}*
+*तहसील - ${userTehsil}* 
 
 *दिनांक - ${dateStr}*
 
-*सोशल मीडिया सेवादारों की उपस्थिति*
-*उपस्थित भगत - ${presentCount}/${totalCount}*
-*अनुपस्थित- ${absentCount}*
-*यूट्यूब वीडियो सेवा*
-*लाइक - ${formatNum(totalLikes)}*
-*कमेंट - ${formatNum(totalComments)}*
-*सब्सक्राइब - ${formatNum(totalSubs)}*`;
+*सोशल मीडिया सेवा*
+
+*उपस्थिति - ${totalPresent}/${totalMembers}*
+*NEWS BARMER विडियो सेवा*
+*लाइक - ${formatNum(newsLikes)}*
+*कॉमेंट - ${formatNum(newsComments)}*
+
+*स्पेशल वीडियो सेवा की*
+*लाइक - ${formatNum(specialLikes)}*
+*कमेंट - ${formatNum(specialComments)}*
+
+*फेस वीडियो - ${formatNum(totalFaceVideos)}*`;
 
                 document.getElementById('outputData').value = output;
 
                 // --- Live Dashboard Update ---
-                document.getElementById('cardPresent').innerText = presentCount;
-                document.getElementById('cardAbsent').innerText = absentCount;
-                document.getElementById('cardLikes').innerText = totalLikes;
-                document.getElementById('cardComments').innerText = totalComments;
-                document.getElementById('cardSubs').innerText = totalSubs;
+                document.getElementById('cardPresence').innerText = `${totalPresent}/${totalMembers}`;
+                document.getElementById('cardNewsLikes').innerText = newsLikes;
+                document.getElementById('cardNewsComments').innerText = newsComments;
+                document.getElementById('cardSpecLikes').innerText = specialLikes;
+                document.getElementById('cardSpecComments').innerText = specialComments;
+                document.getElementById('cardFaceVideo').innerText = totalFaceVideos;
                 document.getElementById('liveDashboard').classList.remove('hidden');
 
                 // --- Missing Groups Finder Logic ---
@@ -402,18 +523,18 @@
                 if (duplicateGroups.length > 0) {
                     hasAlerts = true;
                     alertsArea.innerHTML += `
-                        <div class="bg-yellow-100 border border-yellow-300 text-yellow-800 px-4 py-2 rounded-lg text-sm flex items-center gap-2 font-semibold">
-                            <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                            सावधान! ग्रुप नंबर (${duplicateGroups.join(', ')}) की रिपोर्ट 2 बार पेस्ट की गई है!
+                        <div class="bg-yellow-100 border border-yellow-300 text-yellow-800 px-4 py-2.5 rounded-lg text-sm flex items-center gap-2 font-semibold">
+                            <svg class="w-5 h-5 text-yellow-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                            <span>सावधान! ग्रुप नंबर (${duplicateGroups.join(', ')}) की रिपोर्ट 2 बार पेस्ट की गई है!</span>
                         </div>`;
                 }
 
                 if (missingGroups.length > 0) {
                     hasAlerts = true;
                     alertsArea.innerHTML += `
-                        <div class="bg-blue-100 border border-blue-300 text-blue-800 px-4 py-2 rounded-lg text-sm flex items-center gap-2 font-semibold">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                            मिसिंग ग्रुप्स: आज ग्रुप नंबर (${missingGroups.join(', ')}) की रिपोर्ट नहीं आई है।
+                        <div class="bg-blue-100 border border-blue-300 text-blue-800 px-4 py-2.5 rounded-lg text-sm flex items-center gap-2 font-semibold">
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            <span>मिसिंग ग्रुप्स: आज ग्रुप नंबर (${missingGroups.join(', ')}) की रिपोर्ट नहीं आई है।</span>
                         </div>`;
                 }
 
@@ -456,18 +577,31 @@
                 outArea.classList.add('bg-green-100');
                 setTimeout(() => outArea.classList.remove('bg-green-100'), 600);
             
-            }, 600); 
+            }, 500); 
         });
 
         // 1. कॉपी बटन
         document.getElementById('copyBtn').addEventListener('click', () => {
             const outText = document.getElementById('outputData');
             if (!outText.value) return showToast('पहले रिपोर्ट जनरेट करें!', 'error');
-            outText.select();
-            document.execCommand('copy');
-            window.getSelection().removeAllRanges(); 
-            showToast('कॉपी हो गई! ✅', 'success');
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(outText.value).then(() => {
+                    showToast('रिपोर्ट कॉपी हो गई! ✅', 'success');
+                }).catch(() => {
+                    fallbackCopy(outText);
+                });
+            } else {
+                fallbackCopy(outText);
+            }
         });
+
+        function fallbackCopy(textarea) {
+            textarea.select();
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+            showToast('रिपोर्ट कॉपी हो गई! ✅', 'success');
+        }
 
         // 2. WhatsApp शेयर बटन
         document.getElementById('whatsappBtn').addEventListener('click', () => {
@@ -484,7 +618,7 @@
 
             showToast('फोटो बन रही है, कृपया प्रतीक्षा करें...', 'success');
 
-            // डेटा को एक्सपोर्ट कंटेनर में डालना (वॉट्सऐप वाले स्टार * हटाकर ताकि फोटो साफ़ दिखे)
+            // डेटा को एक्सपोर्ट कंटेनर में डालना (वॉट्सऐप वाले स्टार * हटाकर ताकि फोटो साफ़ दिखे)
             const cleanTextForImage = outText.replace(/\*/g, '');
             document.getElementById('exportText').innerText = cleanTextForImage;
             
@@ -493,74 +627,44 @@
             dashArea.innerHTML = '';
             
             const cards = [
-                { title: 'उपस्थित', val: document.getElementById('cardPresent').innerText, color: '#059669', bg: '#ecfdf5', border: '#a7f3d0' },
-                { title: 'अनुपस्थित', val: document.getElementById('cardAbsent').innerText, color: '#dc2626', bg: '#fef2f2', border: '#fecaca' },
-                { title: 'सब्सक्राइब', val: document.getElementById('cardSubs').innerText, color: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe' }
+                { title: 'उपस्थिति', val: document.getElementById('cardPresence').innerText, color: '#047857', bg: '#ecfdf5', border: '#a7f3d0' },
+                { title: 'News लाइक', val: document.getElementById('cardNewsLikes').innerText, color: '#1d4ed8', bg: '#eff6ff', border: '#bfdbfe' },
+                { title: 'News कमेंट', val: document.getElementById('cardNewsComments').innerText, color: '#0369a1', bg: '#f0f9ff', border: '#bae6fd' },
+                { title: 'स्पेशल लाइक', val: document.getElementById('cardSpecLikes').innerText, color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
+                { title: 'स्पेशल कमेंट', val: document.getElementById('cardSpecComments').innerText, color: '#c2410c', bg: '#fff7ed', border: '#fed7aa' },
+                { title: 'फेस वीडियो', val: document.getElementById('cardFaceVideo').innerText, color: '#6d28d9', bg: '#f5f3ff', border: '#ddd6fe' }
             ];
 
             cards.forEach(c => {
                 dashArea.innerHTML += `
-                    <div style="background: ${c.bg}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px; text-align: center; width: 150px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                        <p style="font-size: 12px; color: ${c.color}; font-weight: bold; margin-bottom: 5px;">${c.title}</p>
-                        <p style="font-size: 26px; color: ${c.color}; font-weight: 800; margin: 0;">${c.val}</p>
-                    </div>`;
+                    <div style="flex: 1; background: ${c.bg}; border: 2px solid ${c.border}; border-radius: 10px; padding: 8px 4px; text-align: center;">
+                        <div style="font-size: 11px; font-weight: bold; color: ${c.color}; margin-bottom: 4px;">${c.title}</div>
+                        <div style="font-size: 18px; font-weight: bold; color: ${c.color};">${c.val}</div>
+                    </div>
+                `;
             });
 
             const exportWrapper = document.getElementById('exportWrapper');
-
-            // html2canvas से इमेज बनाना
-            html2canvas(exportWrapper, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
+            
+            // html2canvas का उपयोग करके इमेज जनरेट करना
+            html2canvas(exportWrapper, {
+                scale: 2, // हाई क्वालिटी (HD) के लिए
+                useCORS: true,
+                backgroundColor: null
+            }).then(canvas => {
                 const link = document.createElement('a');
-                let dateStr = document.getElementById('dateInput').value.replace(/\//g, '-');
-                link.download = `सोशल_मीडिया_रिपोर्ट_${dateStr}.png`;
+                const tehsilName = document.getElementById('tehsilInput').value || 'Report';
+                const dateVal = (document.getElementById('dateInput').value || '').replace(/\//g, '-');
+                
+                link.download = `Seva_Report_${tehsilName}_${dateVal}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
-                showToast('फोटो डाउनलोड हो गई! 🖼️', 'success');
+                showToast('रिपोर्ट की फोटो डाउनलोड हो गई है! 📸', 'success');
             }).catch(err => {
-                showToast('फोटो बनाने में कोई तकनीकी दिक्कत आई!', 'error');
                 console.error(err);
+                showToast('फोटो बनाने में समस्या आई, कृपया दोबारा प्रयास करें।', 'error');
             });
         });
-
-        // साफ़ करें बटन
-        document.getElementById('clearBtn').addEventListener('click', () => {
-            document.getElementById('inputData').value = '';
-            document.getElementById('outputData').value = '';
-            document.getElementById('errorSection').classList.add('hidden');
-            document.getElementById('liveDashboard').classList.add('hidden');
-            document.getElementById('alertsArea').classList.add('hidden');
-            
-            userManuallyChangedDate = false;
-            document.getElementById('dateInput').value = getSystemDate();
-        });
-
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toastMessage');
-            const toastIcon = document.getElementById('toastIcon');
-            
-            toastMsg.textContent = message;
-            
-            toast.classList.remove('bg-gray-800', 'bg-red-600', 'bg-yellow-600');
-            if (type === 'error') {
-                toast.classList.add('bg-red-600');
-                toastIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>`;
-            } else if (type === 'warning') {
-                toast.classList.add('bg-yellow-600');
-                toastIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>`;
-            } else {
-                toast.classList.add('bg-gray-800');
-                toastIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>`;
-            }
-
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.remove('opacity-0'), 10);
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0');
-                setTimeout(() => toast.classList.add('hidden'), 300);
-            }, 4000);
-        }
     </script>
 </body>
 </html>
