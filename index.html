@@ -301,7 +301,7 @@
             document.getElementById('liveDashboard').classList.add('hidden');
             document.getElementById('alertsArea').classList.add('hidden');
             document.getElementById('alertsArea').innerHTML = '';
-            
+
             setTimeout(() => {
                 let totalPresent = 0;
                 let totalMembers = 0;
@@ -315,26 +315,50 @@
                 let foundGroups = [];
                 let duplicateGroups = [];
 
-                // रिपोर्ट को अलग-अलग टुकड़ों में तोड़ना
-                const blocks = text.split(/\*?🙏*\s*सतगुरु देव जी की जय\s*🙏*\*?/);
+                // रिपोर्ट को अलग-अलग टुकड़ों में तोड़ना (जयकारे या व्हाट्सएप टाइमस्टैम्प के आधार पर)
+                const blocks = text.split(/(?=\[?\d{1,2}\/\d{1,2}(?:\/\d{2,4})?,?\s*\d{1,2}:\d{2}\s*(?:am|pm|AM|PM)?\]?\s*[^:\n]+:)|\*?🙏*\s*सतगुरु देव जी की जय(?:\s*हो)?\s*🙏*\*?/i);
 
                 // हर टीम की रिपोर्ट को चेक करना
                 for (let block of blocks) {
-                    if (block.trim().length < 20) continue; // खाली या बहुत छोटा ब्लॉक इग्नोर करें
+                    if (!block || block.trim().length < 15) continue; // खाली या बहुत छोटा ब्लॉक इग्नोर करें
 
                     // व्हाट्सएप फॉरवर्ड हेडर (जैसे [13/12, 4:29 pm] Name:) हटाना
                     let cleanedLines = block.split('\n').map(line => {
                         return line.replace(/^\[?\d{1,2}\/\d{1,2}(?:\/\d{2,4})?,?\s*\d{1,2}:\d{2}\s*(?:am|pm|AM|PM)?\]?\s*[^:]+:\s*/i, '');
                     });
-                    let processedBlock = cleanedLines.join('\n');
+                    let processedBlock = cleanedLines.join('\n').trim();
+                    if (processedBlock.length < 15) continue;
 
                     // फालतू निशान और बोल्ड/इटैलिक हटाना ताकि टेक्स्ट आसानी से पढ़ा जा सके
                     let cleanBlock = processedBlock.toLowerCase().replace(/[*_]/g, '');
 
-                    // 1. ग्रुप नंबर खोजना
-                    let groupMatch = cleanBlock.match(/ग्रुप\s*(?:नंबर|नं\.?|no\.?)\s*[-=:]?\s*(\d+)/);
-                    let groupNum = groupMatch ? parseInt(groupMatch[1], 10) : null;
-                    let groupNumText = groupMatch ? groupMatch[1] : "अज्ञात";
+                    // अगर यह सिर्फ सामान्य अभिवादन/जयकारा है और इसमें रिपोर्ट का कोई डेटा नहीं है, तो इसे इग्नोर करें
+                    let isReportCandidate = cleanBlock.includes('उपस्थिति') || cleanBlock.includes('उपस्थित') || 
+                                            cleanBlock.includes('लाइक') || cleanBlock.includes('लाईक') || 
+                                            cleanBlock.includes('कमेंट') || cleanBlock.includes('कॉमेंट') || 
+                                            cleanBlock.includes('ग्रुप') || cleanBlock.includes('फेस');
+                    if (!isReportCandidate) continue;
+
+                    // 1. ग्रुप नंबर खोजना ('नंबर', 'नम्बर', 'नं', 'no' और '00*11' जैसे केस भी संभालना)
+                    let groupMatch = cleanBlock.match(/ग्रुप\s*(?:नंबर|नम्बर|नं\.?|no\.?)?\s*[-=:]?\s*(\d+)/);
+                    let groupNum = null;
+                    let groupNumText = "अज्ञात";
+
+                    if (groupMatch) {
+                        // अगर किसी ने 'ग्रुप नंबर-00*11' लिखा हो, तो आखिरी असली नंबर (11) निकालना
+                        let fullGroupLine = cleanBlock.match(/ग्रुप[^\n]*/);
+                        if (fullGroupLine) {
+                            let allNums = fullGroupLine[0].match(/\d+/g);
+                            if (allNums && allNums.length > 1 && parseInt(allNums[0], 10) === 0) {
+                                groupNum = parseInt(allNums[allNums.length - 1], 10);
+                            } else {
+                                groupNum = parseInt(groupMatch[1], 10);
+                            }
+                        } else {
+                            groupNum = parseInt(groupMatch[1], 10);
+                        }
+                        groupNumText = String(groupNum).padStart(2, '0');
+                    }
 
                     // Duplicate Checker Logic
                     if (groupNum !== null) {
@@ -349,7 +373,6 @@
                     let hasPresence = cleanBlock.includes('उपस्थिति') || cleanBlock.includes('उपस्थित');
                     let hasLike = cleanBlock.includes('लाइक') || cleanBlock.includes('like') || cleanBlock.includes('लाईक');
                     let hasComment = cleanBlock.includes('कमेंट') || cleanBlock.includes('कॉमेंट') || cleanBlock.includes('comment');
-                    let hasFaceVideo = cleanBlock.includes('फेस') || cleanBlock.includes('face');
 
                     if (hasPresence && hasLike && hasComment && groupMatch) {
                         let currentSection = 'news'; // डिफ़ॉल्ट पहला सेक्शन (NEWS BARMER विडियो सेवा)
@@ -366,6 +389,11 @@
                             // लाइन से स्टार, अंडरस्कोर और फोन नंबर हटाना
                             const cleanLine = rawLine.toLowerCase().replace(/[*_]/g, '').replace(/@?⁨?\+91[\s\d-]+⁩?/g, '').trim();
                             if (!cleanLine) continue;
+
+                            // अनुपस्थित या ईपेपर जैसी अतिरिक्त लाइनों को सुरक्षित रूप से इग्नोर करना
+                            if (cleanLine.includes('अनुपस्थित') || cleanLine.includes('अनुपथिति') || cleanLine.includes('ईपेपर') || cleanLine.includes('e-paper')) {
+                                continue;
+                            }
 
                             // सेक्शन की पहचान बदलना
                             if (cleanLine.includes('news') || cleanLine.includes('न्यूज़') || cleanLine.includes('न्यूज')) {
